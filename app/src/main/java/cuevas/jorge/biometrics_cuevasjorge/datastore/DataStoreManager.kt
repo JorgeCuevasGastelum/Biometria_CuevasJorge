@@ -51,4 +51,11 @@ class DataStoreManager(private val context: Context) {
             it[IS_LOGGED_IN] = true
         }
     }
+
+    suspend fun clearSession() {
+        context.dataStore.edit {
+            it[IS_LOGGED_IN] = false
+            it.remove(USERNAME)
+        }
+    }
 }
